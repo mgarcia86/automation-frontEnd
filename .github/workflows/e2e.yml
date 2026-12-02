@@ -1,0 +1,42 @@
+name: Front-end E2E
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL HTTP/HTTPS da aplicação TripIzzy em execução"
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      base_url:
+        required: true
+        type: string
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate Cypress URL
+        run: |
+          test -n "$CYPRESS_BASE_URL"
+          node -e 'const value=process.env.CYPRESS_BASE_URL; const url=new URL(value); if (!/^https?:$/.test(url.protocol)) throw new Error(`Unsupported protocol: ${url.protocol}`); console.log(`Running E2E against ${url.origin}`)'
+        env:
+          CYPRESS_BASE_URL: ${{ inputs.base_url }}
+      - run: npm run cy:run
+        env:
+          CYPRESS_BASE_URL: ${{ inputs.base_url }}
+          ADMIN_AUTH_SECRET: ${{ secrets.ADMIN_AUTH_SECRET }}
+          TERM: xterm-256color
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-artifacts
+          path: cypress/artifacts
+          if-no-files-found: ignore

@@ -1,0 +1,18 @@
+{
+  "name": "automation-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes E2E Cypress do TripIzzy",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome",
+    "cy:run:all": "npm run cy:run",
+    "cy:run:spec": "cypress run --browser chrome --spec",
+    "test": "npm run cy:run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "cypress": "13.17.0",
+    "typescript": "^5.0.0"
+  }
+}
