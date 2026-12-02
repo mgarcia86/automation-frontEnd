@@ -30,3 +30,5 @@ npm run cy:run:spec -- cypress/e2e/specs/home-destinos.cy.ts
 ```
 
 A URL nunca deve ser `*`. Use `CYPRESS_BASE_URL` com protocolo e hostname válidos, por exemplo `http://127.0.0.1:3200`.
+
+No GitHub Actions, o workflow recebe `base_url` como input e `ADMIN_AUTH_SECRET` como secret. Para staging, o valor de `ADMIN_AUTH_SECRET` deve ser exatamente o mesmo segredo configurado na aplicação TripIzzy em staging. O workflow ativa explicitamente `CYPRESS_ALLOW_REMOTE_ADMIN_SESSION=true` para permitir o fluxo administrativo remoto.

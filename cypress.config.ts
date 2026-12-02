@@ -20,8 +20,12 @@ export default defineConfig({
           } catch {
             throw new Error(`CYPRESS_BASE_URL inválida: ${configuredBaseUrl}`);
           }
-          if (!["localhost", "127.0.0.1", "[::1]"].includes(hostname)) {
-            throw new Error("A sessão de teste administrativo só pode ser criada para um ambiente local.");
+          const isLocalHost = ["localhost", "127.0.0.1", "[::1]"].includes(hostname);
+          const allowRemoteSession = process.env.CYPRESS_ALLOW_REMOTE_ADMIN_SESSION === "true";
+          if (!isLocalHost && !allowRemoteSession) {
+            throw new Error(
+              "A sessão administrativa remota exige CYPRESS_ALLOW_REMOTE_ADMIN_SESSION=true.",
+            );
           }
           const secret = process.env.ADMIN_AUTH_SECRET;
           if (!secret || secret.length < 32) {
